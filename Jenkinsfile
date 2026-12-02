@@ -1,31 +1,34 @@
-pipeline{
+pipeline {
     agent any
 
-    stages{
-        stage('Checkout'){
-            steps{
+    stages {
+        stage('Checkout') {
+            steps {
                 checkout scm
             }
         }
-        stage('Build'){
-            steps{
+        stage('Build') {
+            steps {
                 echo 'Compiling java application'
                 bat 'javac App.java AppTest.java'
             }
         }
-        stage('Test'){
-            steps{
+        stage('Test') {
+            steps {
                 echo 'Executing automated tests'
-                bat 'java -cp . App'
+                bat 'java -cp . AppTest'
             }
         }
     }
-post{
-    success{
-        echo 'CI pipeline executed successfully'
+    post {
+        success {
+            echo 'CI pipeline executed successfully'
+        }
+        failure {
+            echo 'CI pipeline failed'
+        }
     }
-    failure{
-        echo 'CI pipeline failed'
-    }
+}
+
 }
 }
