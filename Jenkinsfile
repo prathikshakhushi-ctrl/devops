@@ -19,6 +19,12 @@ pipeline {
                 bat 'java -cp . AppTest'
             }
         }
+        stage('run appliaction'){
+            steps{
+                echo 'running java application'
+                bat 'java -cp . App'
+            }
+        }
     }
     post {
         success {
@@ -28,7 +34,4 @@ pipeline {
             echo 'CI pipeline failed'
         }
     }
-}
-
-}
 }
